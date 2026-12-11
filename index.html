@@ -304,3 +304,13 @@
         text("CLICK A STAGE OR PRESS 1 / 2",500,532,10,"#888a83","700","center");
         text("WASD / ARROWS TO MOVE  ·  MOUSE DRAG TO TRACE  ·  ESC TO PAUSE",500,557,9,"#696d67","600","center");
       }
+      function drawOverlay(title,sub,button,accent="#eab467") {
+        ctx.fillStyle="#0d0f0eda";ctx.fillRect(0,116,W,H-116);
+        roundedRect(260,220,480,250,12,"#20221f","#765d3c");
+        text(title,500,278,27,"#f2eee5","700","center");
+        text(sub,500,315,13,"#b5b2a8","500","center");
+        if(state==="won"&&bestTime!==null)text(`TIME  ${Math.floor(bestTime/60)}:${String(Math.floor(bestTime%60)).padStart(2,"0")}`,500,352,12,"#d1b47e","600","center");
+        roundedRect(352,389,296,49,7,"#443621",accent);
+        text(button,500,420,12,"#f4d296","700","center");
+        text("CLICK TO CONTINUE  ·  R TO RESTART",500,456,9,"#8f8d85","600","center");
+      }
