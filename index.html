@@ -17,3 +17,16 @@
     @media (max-width: 650px) { body { padding: 8px; } .caption { font-size: 11px; } }
   </style>
 </head>
+<body>
+  <main>
+    <div class="frame"><canvas id="game" aria-label="Crucible Pantograph action puzzle game"></canvas></div>
+    <div class="caption"><span><strong>MOVE</strong> WASD / arrows · drag on the blueprint</span><span><strong>PAUSE</strong> Esc · <strong>RESTART</strong> R</span></div>
+  </main>
+  <script>
+    (() => {
+      "use strict";
+      const canvas = document.getElementById("game");
+      const ctx = canvas.getContext("2d");
+      const W = 1000, H = 650;
+      const board = { x: 54, y: 155, w: 310, h: 394 };
+      const wall = { x: 450, y: 155, w: 496, h: 394 };
