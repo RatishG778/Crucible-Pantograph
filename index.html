@@ -185,3 +185,16 @@
         ctx.fillStyle="#f58b3522";ctx.fillRect(0,585,W,65);
         for(let x=0;x<W;x+=38)line(x,586,x+15,650,"#f5a64712",2);
       }
+      function drawHeader() {
+        text("C / P",54,44,13,"#efaa56","700");text("CRUCIBLE",54,70,23,"#f0ede4","700");text("PANTOGRAPH",172,70,23,"#e6a651","700");
+        text("FOUNDRY ARCHIVE  /  PATTERN TRANSFER",55,96,10,"#81837e","600");
+        if(state==="play"||state==="paused"){
+          text(`STAGE 0${levelIndex+1}`,560,45,11,"#aaa99f","600");
+          text(level().name,560,69,16,"#eee9df","600");
+          text(`${String(Math.ceil(level().time-elapsed)).padStart(2,"0")}s`,946,65,21,"#f0c77f","700","right");
+          text("TIME",945,84,9,"#8b8b83","600","right");
+          for(let i=0;i<3;i++){ctx.beginPath();ctx.arc(846+i*21,48,6,0,Math.PI*2);ctx.fillStyle=i<lives?"#f07e4b":"#59433b";ctx.fill();}
+          text("LINKS",805,52,9,"#99968d","600","right");
+        } else text("ACTION / PUZZLE",945,58,10,"#a39c8b","600","right");
+        line(54,116,946,116,"#554a38",1);
+      }
