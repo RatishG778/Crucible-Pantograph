@@ -324,3 +324,11 @@
           if(state==="paused")drawOverlay("FURNACE PAUSED","The pantograph is holding position.","CLICK TO RESUME");
         }
       }
+      function frame(now) {
+        const dt=Math.min(.04,(now-lastTime)/1000||0);lastTime=now;update(dt);render();requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
