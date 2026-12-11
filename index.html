@@ -102,3 +102,18 @@
       canvas.addEventListener("pointermove", e => { if (dragging && state === "play") pointerToPlayer(screenPoint(e)); });
       canvas.addEventListener("pointerup", () => { dragging = false; });
       canvas.addEventListener("pointercancel", () => { dragging = false; });
+      window.addEventListener("keydown", e => {
+        const key = e.key.toLowerCase();
+        if (["arrowup","arrowdown","arrowleft","arrowright"," "].includes(key)) e.preventDefault();
+        if (key === "r" && state !== "title") { restart(); return; }
+        if (key === "escape" && (state === "play" || state === "paused")) {
+          if (state === "play") { pausedFrom = "play"; state = "paused"; }
+          else state = pausedFrom;
+          return;
+        }
+        if (state === "won" && key === "enter") { state = "title"; return; }
+        if (state === "title" && (key === "1" || key === "2")) startGame(Number(key)-1);
+        keys[key] = true;
+      });
+      window.addEventListener("keyup", e => { keys[e.key.toLowerCase()] = false; });
+
