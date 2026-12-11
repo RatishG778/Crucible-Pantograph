@@ -64,3 +64,22 @@
       }
       window.addEventListener("resize", resize); resize();
 
+      function pathPosition(lane, point) {
+        const pt = level().lanes[lane][point];
+        return {x:pt[0],y:pt[1]};
+      }
+      function startGame(which) {
+        levelIndex = which; state = "play"; laneIndex = 0; pointIndex = 1;
+        player = pathPosition(0,0); lives = 3; elapsed = 0; heat = 0; invulnerable = 1;
+        particles = []; levelComplete = false;
+      }
+      function restart() { startGame(levelIndex); }
+      function screenPoint(e) {
+        const r = canvas.getBoundingClientRect();
+        return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};
+      }
+      function pointerToPlayer(p) {
+        if (p.x < board.x || p.x > board.x+board.w || p.y < board.y || p.y > board.y+board.h) return;
+        player.x = clamp((p.x-board.x)/board.w,0,1);
+        player.y = clamp((p.y-board.y)/board.h,0,1);
+      }
