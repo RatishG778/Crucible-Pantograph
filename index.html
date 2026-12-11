@@ -237,3 +237,19 @@
           text("CRUST",x,y-r-7,8,"#dc7954","700","center");
         }
       }
+      function drawPantograph() {
+        const sx=board.x+player.x*board.w,sy=board.y+player.y*board.h;
+        const tx=wall.x+player.x*wall.w,ty=wall.y+player.y*wall.h;
+        const angle=Math.atan2(ty-sy,tx-sx);
+        ctx.save();ctx.setLineDash([3,5]);line(sx,sy,tx,ty,"#eaaa5e72",1);ctx.restore();
+        for(const [x,y,size,color] of [[sx,sy,5,"#f6b55f"],[tx,ty,9, laneIndex===0?"#83cbb4":"#e2a2eb"]]){
+          ctx.beginPath();ctx.arc(x,y,size+5,0,Math.PI*2);ctx.strokeStyle=color+"55";ctx.lineWidth=1.5;ctx.stroke();
+          ctx.beginPath();ctx.arc(x,y,size,0,Math.PI*2);ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=14;ctx.fill();ctx.shadowBlur=0;
+        }
+        // The linkage visibly couples both ends of the scale mechanism.
+        const mx=(sx+tx)*.5,my=(sy+ty)*.5;
+        ctx.save();ctx.translate(mx,my);ctx.rotate(angle);
+        roundedRect(-17,-5,34,10,3,"#a5773e","#f4bf72");
+        ctx.beginPath();ctx.arc(0,0,4,0,Math.PI*2);ctx.fillStyle="#f5d298";ctx.fill();
+        ctx.restore();
+      }
