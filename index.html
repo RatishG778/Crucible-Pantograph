@@ -178,3 +178,10 @@
       function line(x1,y1,x2,y2,color,width=1) {
         ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
       }
+      function drawBackground() {
+        const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#20211f");bg.addColorStop(.48,"#161918");bg.addColorStop(1,"#111312");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+        const glow=ctx.createRadialGradient(660,500,0,660,500,450);glow.addColorStop(0,"#f0782020");glow.addColorStop(1,"#f0782000");ctx.fillStyle=glow;ctx.fillRect(0,150,W,500);
+        for(let i=0;i<8;i++){const x=28+i*138;ctx.fillStyle="#ffffff07";ctx.fillRect(x,0,2,H);}
+        ctx.fillStyle="#f58b3522";ctx.fillRect(0,585,W,65);
+        for(let x=0;x<W;x+=38)line(x,586,x+15,650,"#f5a64712",2);
+      }
