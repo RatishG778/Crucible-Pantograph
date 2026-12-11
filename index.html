@@ -198,3 +198,14 @@
         } else text("ACTION / PUZZLE",945,58,10,"#a39c8b","600","right");
         line(54,116,946,116,"#554a38",1);
       }
+      function drawPanel(rect,title,subtitle) {
+        roundedRect(rect.x,rect.y,rect.w,rect.h,8,"#171b19","#504a3a");
+        text(title,rect.x+14,rect.y-13,10,"#d1a96b","700");
+        text(subtitle,rect.x+rect.w-12,rect.y-13,9,"#797a73","500","right");
+      }
+      function drawGrid(rect) {
+        ctx.save();ctx.beginPath();ctx.rect(rect.x,rect.y,rect.w,rect.h);ctx.clip();
+        for(let i=0;i<=10;i++){let x=rect.x+i*rect.w/10;line(x,rect.y,x,rect.y+rect.h,i%2?"#b8c2ae0c":"#b8c2ae17",1);}
+        for(let i=0;i<=10;i++){let y=rect.y+i*rect.h/10;line(rect.x,y,rect.x+rect.w,y,i%2?"#b8c2ae0c":"#b8c2ae17",1);}
+        ctx.restore();
+      }
