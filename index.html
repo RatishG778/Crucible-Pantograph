@@ -209,3 +209,19 @@
         for(let i=0;i<=10;i++){let y=rect.y+i*rect.h/10;line(rect.x,y,rect.x+rect.w,y,i%2?"#b8c2ae0c":"#b8c2ae17",1);}
         ctx.restore();
       }
+      function drawPath(rect,lane,large) {
+        const pts=level().lanes[lane], color=lane===0?"#81c8b1":"#dda1e4";
+        const laneEnd=lane<laneIndex?pts.length-1:(lane===laneIndex?pointIndex:0);
+        ctx.save();ctx.beginPath();ctx.rect(rect.x,rect.y,rect.w,rect.h);ctx.clip();
+        ctx.beginPath();
+        pts.forEach((p,i)=>{const x=rect.x+p[0]*rect.w,y=rect.y+p[1]*rect.h;i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+        ctx.setLineDash([5,6]);ctx.strokeStyle=color+"55";ctx.lineWidth=large?3:2;ctx.stroke();ctx.setLineDash([]);
+        ctx.beginPath();pts.forEach((p,i)=>{if(i>laneEnd)return;const x=rect.x+p[0]*rect.w,y=rect.y+p[1]*rect.h;i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+        ctx.strokeStyle=color;ctx.lineWidth=large?4:2.5;ctx.lineCap="round";ctx.lineJoin="round";ctx.shadowColor=color;ctx.shadowBlur=large?10:4;ctx.stroke();ctx.shadowBlur=0;
+        pts.forEach((p,i)=>{
+          const x=rect.x+p[0]*rect.w,y=rect.y+p[1]*rect.h;
+          ctx.beginPath();ctx.arc(x,y,i===0?4:(i<=laneEnd?3:2.5),0,Math.PI*2);
+          ctx.fillStyle=i<=laneEnd?color:"#8c9188";ctx.fill();
+        });
+        ctx.restore();
+      }
