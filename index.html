@@ -253,3 +253,11 @@
         ctx.beginPath();ctx.arc(0,0,4,0,Math.PI*2);ctx.fillStyle="#f5d298";ctx.fill();
         ctx.restore();
       }
+      function drawGear() {
+        const x=410,y=350,r=27,turn=elapsed*(levelIndex===0?.8:2.2);
+        ctx.save();ctx.translate(x,y);ctx.rotate(turn);ctx.strokeStyle="#c08c4e";ctx.lineWidth=4;
+        for(let i=0;i<12;i++){ctx.rotate(Math.PI/6);line(0,-r-6,0,-r+3,"#c08c4e",4);}
+        ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.strokeStyle="#a97a43";ctx.lineWidth=2;ctx.stroke();
+        ctx.beginPath();ctx.arc(0,0,8,0,Math.PI*2);ctx.strokeStyle="#e1ae67";ctx.lineWidth=2;ctx.stroke();
+        ctx.restore();
+      }
