@@ -314,3 +314,13 @@
         text(button,500,420,12,"#f4d296","700","center");
         text("CLICK TO CONTINUE  ·  R TO RESTART",500,456,9,"#8f8d85","600","center");
       }
+      function render() {
+        drawBackground();drawHeader();
+        if(state==="title")drawTitle();
+        else {
+          drawGame();
+          if(state==="lost")drawOverlay("THE SLAG HAS SET",elapsed>=level().time?"The furnace cooled before the pattern was complete.":"The linkage overheated. Three lost connections.", "RESTART STAGE");
+          if(state==="won")drawOverlay(levelIndex===0?"PATTERN TRANSFERRED":"BOTH RINGS ALIGNED",levelIndex===0?"The draw plate is ready for the twin-ring furnace.":"A perfect impression across both split lanes.",levelIndex===0?"CONTINUE TO STAGE 2":"BACK TO FOUNDRY");
+          if(state==="paused")drawOverlay("FURNACE PAUSED","The pantograph is holding position.","CLICK TO RESUME");
+        }
+      }
