@@ -117,3 +117,9 @@
       });
       window.addEventListener("keyup", e => { keys[e.key.toLowerCase()] = false; });
 
+      function damage() {
+        if (invulnerable > 0) return;
+        lives--; heat = Math.min(1, heat+.28); invulnerable = 1.15;
+        player = pathPosition(laneIndex, Math.max(0,pointIndex-1));
+        if (lives <= 0) state = "lost";
+      }
