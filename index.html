@@ -225,3 +225,15 @@
         });
         ctx.restore();
       }
+      function drawHazards() {
+        const t=elapsed;
+        for(const h of level().hazards){
+          const x=board.x+(h.x+(h.axis==="x"?Math.sin(t*h.speed+h.phase)*h.amp:0))*board.w;
+          const y=board.y+(h.y+(h.axis==="y"?Math.sin(t*h.speed+h.phase)*h.amp:0))*board.h;
+          const r=h.r*board.w;
+          const grad=ctx.createRadialGradient(x,y,2,x,y,r);grad.addColorStop(0,"#ffc169");grad.addColorStop(.33,"#d45832");grad.addColorStop(1,"#e54e2714");
+          ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=grad;ctx.fill();
+          ctx.beginPath();ctx.arc(x,y,r*.58,0,Math.PI*2);ctx.strokeStyle="#ffb96577";ctx.lineWidth=2;ctx.stroke();
+          text("CRUST",x,y-r-7,8,"#dc7954","700","center");
+        }
+      }
