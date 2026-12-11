@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111312">
+  <title>Crucible Pantograph</title>
+  <style>
+    :root { color-scheme: dark; font-family: "Segoe UI", Arial, sans-serif; background: #101211; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 18px; background: radial-gradient(ellipse at 50% 0%, #27241e 0%, #141615 55%, #0c0e0d 100%); }
+    main { width: min(1120px, 100%); }
+    .frame { position: relative; overflow: hidden; border: 1px solid #554b39; border-radius: 12px; box-shadow: 0 24px 80px #000b, 0 0 55px #ff8e2420; background: #141615; }
+    canvas { display: block; width: 100%; height: auto; touch-action: none; }
+    .caption { display: flex; justify-content: space-between; gap: 16px; padding: 12px 4px 0; color: #a7aaa3; font-size: 13px; letter-spacing: .02em; }
+    .caption strong { color: #e6b56f; font-weight: 600; }
+    @media (max-width: 650px) { body { padding: 8px; } .caption { font-size: 11px; } }
+  </style>
+</head>
