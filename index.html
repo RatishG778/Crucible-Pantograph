@@ -261,3 +261,19 @@
         ctx.beginPath();ctx.arc(0,0,8,0,Math.PI*2);ctx.strokeStyle="#e1ae67";ctx.lineWidth=2;ctx.stroke();
         ctx.restore();
       }
+      function drawHUD() {
+        const y=575;
+        text("PANTOGRAPH RATIO",55,y,9,"#96958c","700");
+        text("1 : 4.8",55,y+20,15,"#eab66c","700");
+        text("LINKAGE",172,y,9,"#96958c","700");
+        for(let i=0;i<5;i++){
+          roundedRect(172+i*27,y+9,21,8,4,i<Math.ceil((pointIndex-1)/(level().lanes[laneIndex].length-1)*5)?"#d39b51":"#47483f",null);
+        }
+        if(levelIndex===1){text(`RING ${laneIndex+1} / 2`,350,y+13,11,laneIndex===0?"#89cbb4":"#dda1e4","700");}
+        text("TRACE THE NEXT GLOWING NODE",wall.x,y,10,"#b8b4a9","600");
+        text("A / D  +  W / S",wall.x,y+20,10,"#85877f","600");
+        roundedRect(792,y-8,154,29,5,"#211f1a","#564a35");
+        text("THERMAL LOAD",804,y+3,8,"#aaa08e","700");
+        roundedRect(804,y+9,126,5,3,"#403d34",null);
+        roundedRect(804,y+9,126*heat,5,3,heat>.7?"#e35e42":"#d4a052",null);
+      }
