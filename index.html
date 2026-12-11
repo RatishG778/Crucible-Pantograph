@@ -167,3 +167,14 @@
         for (const p of particles) {p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;}
         particles=particles.filter(p=>p.life>0);
       }
+      function roundedRect(x,y,w,h,r,fill,stroke) {
+        ctx.beginPath(); ctx.roundRect(x,y,w,h,r);
+        if(fill){ctx.fillStyle=fill;ctx.fill();}
+        if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}
+      }
+      function text(t,x,y,size,color,weight="500",align="left") {
+        ctx.font=`${weight} ${size}px "Segoe UI", Arial, sans-serif`;ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(t,x,y);
+      }
+      function line(x1,y1,x2,y2,color,width=1) {
+        ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+      }
