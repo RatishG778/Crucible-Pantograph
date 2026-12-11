@@ -277,3 +277,11 @@
         roundedRect(804,y+9,126,5,3,"#403d34",null);
         roundedRect(804,y+9,126*heat,5,3,heat>.7?"#e35e42":"#d4a052",null);
       }
+      function drawGame() {
+        drawPanel(board,"MASTER BLUEPRINT","HAND-TRACE");
+        drawPanel(wall,"TRANSFER WALL","SCALE OUTPUT");
+        drawGrid(board);drawGrid(wall);
+        for(let i=0;i<level().lanes.length;i++){drawPath(board,i,false);drawPath(wall,i,true);}
+        drawHazards();drawGear();drawPantograph();drawHUD();
+        for(const p of particles){ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,3,3);ctx.globalAlpha=1;}
+      }
