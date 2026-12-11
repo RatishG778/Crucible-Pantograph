@@ -30,3 +30,24 @@
       const W = 1000, H = 650;
       const board = { x: 54, y: 155, w: 310, h: 394 };
       const wall = { x: 450, y: 155, w: 496, h: 394 };
+      const levels = [
+        {
+          name: "WARM-UP: THE DRAW PLATE", subtitle: "A steady hand. A clean impression.",
+          time: 90, lanes: [
+            [[.12,.78],[.12,.54],[.28,.54],[.28,.25],[.52,.25],[.52,.44],[.73,.44],[.73,.19],[.89,.19],[.89,.78],[.69,.78],[.69,.62],[.43,.62],[.43,.82],[.12,.82]]
+          ],
+          hazards: [{x:.49,y:.77,r:.065,speed:.32,phase:0,amp:.17,axis:"x"}]
+        },
+        {
+          name: "TWIN RINGS: SPLIT FURNACE", subtitle: "Two lanes. Coupled momentum. Don't stall.",
+          time: 75, lanes: [
+            [[.08,.24],[.24,.24],[.24,.43],[.42,.43],[.42,.18],[.60,.18],[.60,.35],[.78,.35],[.78,.16],[.93,.16]],
+            [[.08,.76],[.24,.76],[.24,.57],[.42,.57],[.42,.82],[.60,.82],[.60,.65],[.78,.65],[.78,.84],[.93,.84]]
+          ],
+          hazards: [
+            {x:.49,y:.31,r:.055,speed:.62,phase:0.3,amp:.13,axis:"x"},
+            {x:.50,y:.72,r:.055,speed:.48,phase:2,amp:.15,axis:"x"},
+            {x:.88,y:.50,r:.055,speed:.7,phase:1,amp:.19,axis:"y"}
+          ]
+        }
+      ];
