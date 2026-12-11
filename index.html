@@ -285,3 +285,22 @@
         drawHazards();drawGear();drawPantograph();drawHUD();
         for(const p of particles){ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,3,3);ctx.globalAlpha=1;}
       }
+      function drawTitle() {
+        const g=ctx.createRadialGradient(500,340,15,500,340,360);g.addColorStop(0,"#7c411a4c");g.addColorStop(1,"#14161500");ctx.fillStyle=g;ctx.fillRect(0,116,W,470);
+        // Decorative linked rings.
+        for(let i=0;i<3;i++){ctx.beginPath();ctx.arc(705+i*40,282,93-i*13,0,Math.PI*2);ctx.strokeStyle=["#d38b4d55","#e2b66547","#83b6a748"][i];ctx.lineWidth=2;ctx.stroke();}
+        text("A FOUNDRY ACTION-PUZZLE",500,193,11,"#dca55e","700","center");
+        text("CRUCIBLE",500,258,54,"#f1ede2","700","center");text("PANTOGRAPH",500,310,40,"#e8a654","700","center");
+        text("Trace the master. Let the linkage do the heavy lifting.",500,350,15,"#c1bdb1","500","center");
+        text("Guide the glowing stylus through each blueprint node.",500,377,12,"#8f9189","500","center");
+        roundedRect(97,409,385,75,8,"#222622","#806344");
+        roundedRect(518,409,385,75,8,"#222622","#806344");
+        text("01  /  THE DRAW PLATE",122,438,13,"#e6c18a","700");
+        text("Guided route · 90 seconds · calm slag",122,462,11,"#a6a69e","500");
+        text("ENTER STAGE 1  →",461,468,9,"#dda85f","700","right");
+        text("02  /  TWIN RINGS",543,438,13,"#e6c18a","700");
+        text("Split lanes · 75 seconds · moving crust",543,462,11,"#a6a69e","500");
+        text("ENTER STAGE 2  →",882,468,9,"#dda85f","700","right");
+        text("CLICK A STAGE OR PRESS 1 / 2",500,532,10,"#888a83","700","center");
+        text("WASD / ARROWS TO MOVE  ·  MOUSE DRAG TO TRACE  ·  ESC TO PAUSE",500,557,9,"#696d67","600","center");
+      }
