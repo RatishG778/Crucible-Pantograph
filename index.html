@@ -123,3 +123,20 @@
         player = pathPosition(laneIndex, Math.max(0,pointIndex-1));
         if (lives <= 0) state = "lost";
       }
+      function advanceCheckpoint() {
+        if (dist(player, pathPosition(laneIndex,pointIndex)) > .043) return;
+        const lane = level().lanes[laneIndex];
+        pointIndex++;
+        if (pointIndex >= lane.length) {
+          if (laneIndex < level().lanes.length-1) {
+            laneIndex++; pointIndex = 1; player = pathPosition(laneIndex,0);
+            heat = Math.max(0,heat-.2); burst(wall.x+wall.w*.51, wall.y+wall.h*.5, "#f7ba64", 16);
+          } else {
+            state = "won"; bestTime = elapsed; levelComplete = true;
+            burst(wall.x+wall.w*.5, wall.y+wall.h*.5, "#ffd27d", 42);
+          }
+        } else {
+          heat = Math.min(1,heat+.012);
+          burst(board.x+player.x*board.w,board.y+player.y*board.h,"#ffc171",4);
+        }
+      }
