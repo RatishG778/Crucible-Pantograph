@@ -143,3 +143,27 @@
       function burst(x,y,color,n) {
         for(let i=0;i<n;i++) particles.push({x,y,vx:(Math.random()-.5)*140,vy:(Math.random()-.5)*140,life:.35+Math.random()*.55,color});
       }
+      function update(dt) {
+        if (state !== "play") {
+          particles = particles.filter(p => p.life > 0);
+          for (const p of particles) {p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;}
+          return;
+        }
+        elapsed += dt; invulnerable = Math.max(0,invulnerable-dt); heat = Math.max(0,heat-dt*.032);
+        if (elapsed >= level().time) { state = "lost"; return; }
+        const speed = .68*dt;
+        if (keys.arrowleft || keys.a) player.x -= speed;
+        if (keys.arrowright || keys.d) player.x += speed;
+        if (keys.arrowup || keys.w) player.y -= speed;
+        if (keys.arrowdown || keys.s) player.y += speed;
+        player.x=clamp(player.x,0,1); player.y=clamp(player.y,0,1);
+        advanceCheckpoint();
+        const now = elapsed;
+        for (const h of level().hazards) {
+          const hx=h.x+(h.axis==="x"?Math.sin(now*h.speed+h.phase)*h.amp:0);
+          const hy=h.y+(h.axis==="y"?Math.sin(now*h.speed+h.phase)*h.amp:0);
+          if (dist(player,{x:hx,y:hy}) < h.r+.025) damage();
+        }
+        for (const p of particles) {p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;}
+        particles=particles.filter(p=>p.life>0);
+      }
